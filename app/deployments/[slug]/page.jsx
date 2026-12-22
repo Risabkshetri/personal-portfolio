@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { styles } from "../../../lib/styles";
 import { site } from "../../../lib/site";
@@ -29,14 +30,14 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const statusLabel = { live: "Live", pilot: "Pilot", internal: "Internal" };
+const statusLabel = { live: "Live", pilot: "Pilot", internal: "Internal", shipped: "Shipped" };
 
 export default async function DeploymentPage({ params }) {
   const { slug } = await params;
   const d = getDeployment(slug);
   if (!d) notFound();
 
-  const { title, client, period, status, constraint, outcome, stack, links } =
+  const { title, client, period, status, constraint, outcome, stack, links, cover, coverAlt } =
     d.frontmatter;
 
   const ld = {
@@ -59,18 +60,18 @@ export default async function DeploymentPage({ params }) {
         ]}
       />
 
-      <header className="mt-0 border-b border-black-100/10 pb-8">
+      <header className="mt-0 border-b border-line pb-8">
         <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] uppercase tracking-[0.14em] text-secondary">
           {client && <span>{client}</span>}
           {period && <span className="text-black-100/30">·</span>}
           {period && <span>{period}</span>}
           {status && (
-            <span className="border border-black-100/15 px-2 py-0.5 text-[11px] text-black-100/70">
+            <span className="border border-line-strong px-2 py-0.5 text-[11px] text-black-100/70">
               {statusLabel[status] || status}
             </span>
           )}
         </div>
-        <h1 className="font-serif text-[32px] font-semibold leading-tight text-black-100 sm:text-[40px]">
+        <h1 className="font-serif text-[40px] leading-[1.05] text-black-100 sm:text-[50px]">
           {title}
         </h1>
         {constraint && (
@@ -83,7 +84,7 @@ export default async function DeploymentPage({ params }) {
             {stack.map((s) => (
               <li
                 key={s}
-                className="bg-white px-2.5 py-1 text-[12px] text-secondary ring-1 ring-black-100/10"
+                className="bg-transparent px-2.5 py-1 text-[12px] text-secondary ring-1 ring-line"
               >
                 {s}
               </li>
@@ -92,12 +93,26 @@ export default async function DeploymentPage({ params }) {
         )}
       </header>
 
+      {cover && (
+        <div className="mt-10 overflow-hidden border border-line bg-paper">
+          <Image
+            src={cover}
+            alt={coverAlt || ""}
+            width={1600}
+            height={900}
+            priority
+            sizes="(min-width: 1152px) 1056px, 100vw"
+            className="block h-auto w-full"
+          />
+        </div>
+      )}
+
       <div className="mt-10">
         <Mdx source={d.body} />
       </div>
 
       {outcome && (
-        <div className="mt-10 border-l-2 border-accent bg-white p-5">
+        <div className="mt-10 border-l border-black-100 bg-transparent p-5">
           <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-accent">
             Outcome
           </span>

@@ -1,0 +1,86 @@
+---
+title: "TapDrop: one-touch, offline file sharing for Android"
+client: "TapDrop"
+status: "shipped"
+updated: "2026-12-22"
+order: 9
+featured: false
+cover: "/zobique/screens/tapdrop.jpg"
+coverAlt: "Three TapDrop screens: Share by touch, the Send screen, and It just arrives"
+constraint: "Sharing between two Android phones in the same room still takes too many steps. Quick Share makes both people open a sheet, pick a device and accept; chat apps compress photos and need internet."
+outcome: "Touch two phones and the files arrive, even with the app closed on the receiving phone: offline, encrypted and in an app of about 3 MB. Five releases shipped in ten days."
+stack:
+  - "Kotlin"
+  - "Jetpack Compose"
+  - "NFC (Reader Mode + Host Card Emulation)"
+  - "Google Nearby Connections"
+  - "Wi-Fi Direct"
+links:
+  - label: "Zobique Labs case study"
+    href: "https://www.zobiquelabs.com/case-studies/tapdrop-android-file-sharing"
+---
+
+## The constraint
+
+Nothing on Android had the one-touch feel of AirDrop. The goal for TapDrop was a
+single gesture: share, touch the phones, done. No device list, no Receive button,
+and no effort at all from the person receiving.
+
+That set a strict bar:
+
+- **One gesture.** Share, then touch phones.
+- **Zero effort for the receiver.** The app can be closed; the touch starts the
+  transfer.
+- **Secure by default.** Only the phone you touch can connect, and every file is
+  verified before it is saved.
+- **Fast and offline.** Wi-Fi Direct speeds, no internet, no cloud, no account.
+- **Lightweight.** A small app that does nothing in the background until a touch.
+
+## What we built
+
+A native Android app in Kotlin with Jetpack Compose, for Android 10 and later.
+
+- **Sending.** TapDrop appears in Android's Share menu for photos, videos,
+  documents, links and multiple files. A floating card shows thumbnails, live speed
+  and time left.
+- **Optimised or HD.** Photos are resized to send fast by default; an HD toggle
+  sends the exact original. Videos and documents are never altered.
+- **Automatic receiving.** With no app open, a card drops in from the top, and
+  blurred previews sharpen as each file lands.
+- **A built-in viewer and activity timeline** for everything sent and received.
+- **Handoff.** Touch phones while music, a video or a web page is open, and it
+  continues on the other phone at the same second.
+
+## How it works
+
+The NFC touch carries only a secret handshake. The files travel over Google
+Nearby Connections, which starts on Bluetooth and upgrades to Wi-Fi Direct.
+
+The sender reads with NFC Reader Mode. The receiver answers through Host Card
+Emulation, which Android can wake with TapDrop closed. That is what makes "the
+other person does nothing" possible.
+
+On security: the receiver only listens for 40 seconds after a touch, under that
+session's random ID. Both phones prove they hold the token exchanged over NFC,
+bound to the encrypted Nearby handshake, which defeats relay and
+man-in-the-middle attempts. Each file is checked by size and SHA-256 before it is
+saved, names and types are sanitised, and there is no internet, account or
+analytics.
+
+## What changed in version 2
+
+Version 2 removed every wait before the first byte moves. Files start streaming
+as soon as the secure handshake ends, checksums are computed in parallel rather
+than up front, the link switches to Wi-Fi Direct as early as possible, and tiny
+previews go first so the receiver sees content instantly.
+
+It was built as a team of ten AI agents: a manager agent planned the work with
+fixed interfaces between modules, builder agents wrote the transfer engine,
+viewer, design system and screens, and separate agents reviewed and tested them.
+Reviewers were never the authors. Every build was tested on two real NFC phones.
+
+## Outcome
+
+Touch two phones and the files arrive, offline and encrypted, in an app of about
+3 MB with nothing running when idle. Five releases shipped in ten days, from a
+working prototype to touch-to-handoff.

@@ -62,9 +62,9 @@ export default function ContactPage() {
         {segments.map((s) => (
           <div
             key={s.heading}
-            className="border border-black-100/10 bg-white p-6 sm:p-8"
+            className="border border-line bg-transparent p-6 sm:p-8"
           >
-            <h2 className="font-serif text-[20px] font-semibold text-black-100">
+            <h2 className="font-serif text-[25px] text-black-100">
               {s.heading}
             </h2>
             <p className="mt-2 max-w-prose text-[15px] leading-[1.7] text-secondary">
@@ -78,7 +78,7 @@ export default function ContactPage() {
                   {...(a.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="inline-flex items-center border border-black-100/15 px-4 py-2 text-[14px] font-medium text-black-100 transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center border border-line-strong px-4 py-2 text-[14px] font-medium text-black-100 transition-colors hover:border-black-100 hover:text-accent"
                 >
                   {a.label}
                 </a>

@@ -1,0 +1,79 @@
+---
+title: "Vastav Intellect: lead research at about ₹0.80 a lead"
+client: "Vastav Intellect"
+status: "live"
+updated: "2026-12-22"
+order: 10
+featured: false
+cover: "/zobique/screens/vastav.jpg"
+coverAlt: "VIIPS Lead Intelligence dashboard: lead queue with totals, research status, filters and bulk actions"
+constraint: "Two employees spent their days researching incoming leads by hand, about ₹40,000 a month in staffing that grew with every new lead. An off-the-shelf AI research tool could do the job, but not at a cost that made sense across thousands of leads."
+outcome: "A purpose-built research pipeline that brought the estimated cost to about ₹0.80 per researched lead, against roughly ₹2–₹3 for a web-search agent and ₹5–₹8 for general-purpose AI research."
+stack:
+  - "Serper (web search)"
+  - "Jina AI (content extraction)"
+  - "Gemini (classification)"
+  - "Django"
+  - "MongoDB"
+links:
+  - label: "Zobique Labs case study"
+    href: "https://www.zobiquelabs.com/case-studies/vastav-intellect-lead-research-engine"
+---
+
+## The constraint
+
+At Vastav Intellect, two people were dedicated to reviewing incoming leads. For
+each one they searched the internet, worked out what the prospect's business did,
+spotted what Vastav Intellect could offer, and wrote a brief for sales. At roughly
+₹20,000 per person per month, that was about ₹40,000 a month, and it grew with
+lead volume.
+
+The founder's ask was simple: hand over an Excel sheet of leads, and have an AI
+agent research each prospect and return a short brief on what to sell them.
+
+The real question was not whether AI could research a lead. It obviously could.
+It was whether we could make it economic at the scale of hundreds or thousands of
+leads.
+
+## Calculate before you automate
+
+Before choosing an architecture, we estimated what one researched lead would cost
+with each approach. General-purpose AI research came to roughly ₹5–₹8 per lead at
+the depth required. A web-search agent came down to roughly ₹2–₹3.
+
+There was still waste in that. So we split lead research into the jobs inside it,
+because each has different cost and quality needs:
+
+1. **Discover:** search the web for information about the prospect.
+2. **Extract:** pull usable content from the pages found.
+3. **Interpret:** classify the findings and identify opportunities with an LLM.
+
+## What we built
+
+A pipeline that gives each job to the tool suited to it, instead of paying one
+expensive model to do everything.
+
+- **Serper for web search.** Discovery runs as its own stage instead of being
+  bundled into an all-in-one research call.
+- **Jina AI for extraction.** Turns discovered pages into clean material for
+  analysis.
+- **A lighter Gemini model for classification.** Picks out what matters about the
+  prospect and its needs, without paying for premium reasoning on every step.
+- **Two workers.** Web research and processing run without blocking each other.
+- **Django and MongoDB** for the application and for storing leads and the
+  research generated about them.
+
+## Outcome
+
+The estimated research cost fell to about **₹0.80 per lead**. That is roughly a
+60–73% reduction against the web-search-agent estimate, and up to about 90%
+against general-purpose AI research. At 1,000 leads, that is around ₹800 against
+₹2,000–₹3,000.
+
+These are our own estimates for this workflow, not audited benchmarks; real cost
+moves with research depth, retries and infrastructure.
+
+The bigger change is the workflow: raw lead lists now become research briefs
+before anyone picks up the phone, so the sales team's attention goes to the
+prospects with the most promising opportunities. Vastav Intellect's founder, Venkatesh Bharti,
+said it saved the team "hours of manual work."

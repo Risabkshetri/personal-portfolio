@@ -31,13 +31,13 @@ export default async function OgImage({ params }) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F6F6EF",
+          background: "#f2f2f0",
           padding: "80px",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ width: 20, height: 20, background: "#FF6600" }} />
+          <div style={{ width: 20, height: 20, background: "#171717" }} />
           <div style={{ fontSize: 26, color: "#828282" }}>
             {`${site.domain}/writing`}
           </div>

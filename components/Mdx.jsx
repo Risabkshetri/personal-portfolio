@@ -33,7 +33,7 @@ const components = {
   // inline SVG / ascii diagrams.
   Figure: ({ caption, src, alt = "", children }) => (
     <figure className="my-8">
-      <div className="prose-scroll border border-black-100/10 bg-white p-5">
+      <div className="prose-scroll border border-line bg-transparent p-5">
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={src} alt={alt} className="mx-auto block h-auto max-w-full" />

@@ -15,13 +15,13 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F6F6EF",
+          background: "#f2f2f0",
           padding: "80px",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ width: 20, height: 20, background: "#FF6600" }} />
+          <div style={{ width: 20, height: 20, background: "#171717" }} />
           <div style={{ fontSize: 28, color: "#828282" }}>{site.domain}</div>
         </div>
         <div
