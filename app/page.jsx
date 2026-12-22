@@ -70,7 +70,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 function ProjectStrip({ items }) {
   return (
     <div className="border-b border-line pb-10 pt-2 md:pl-[calc(3rem+9rem+4rem+0.75rem)]">
-      <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--gutter)] pb-6 pt-2 [scrollbar-width:thin] md:mx-0 md:px-0">
+      <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] pb-6 pt-2 [scrollbar-width:thin] md:mx-0 md:scroll-px-0 md:px-0">
         {items.map((item) => (
           <li key={item.name} className="w-[80vw] shrink-0 snap-start sm:w-[360px]">
             <ProjectCard item={item} sizes="(min-width: 640px) 360px, 80vw" />
