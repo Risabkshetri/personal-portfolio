@@ -2,6 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --mist: #f2f2f0;
+  --paper: #e5e5e2;
+  --line: #d8d8d5;
+  --line-strong: #b9b9b5;
+  --ink: #171717;
+  --muted: #6f6f6b;
+  --graphite: #202020;
+
+  --gutter: clamp(20px, 4vw, 48px);
+  --content-gap: clamp(28px, 4vw, 72px);
+  --page-top: clamp(96px, 11vh, 132px);
+
+  --ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --micro: 220ms;
+  --medium: 600ms;
+  --cinematic: 1100ms;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -10,6 +30,8 @@ html {
   scroll-behavior: smooth;
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
+  /* Instrument Serif ships one weight: never fake a bold. */
+  font-synthesis: none;
 }
 
 /* `clip` (not `hidden`) so the page does not become its own scroll container;
@@ -21,15 +43,15 @@ body {
 }
 
 body {
-  background-color: #f6f6ef;
-  color: #222222;
-  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--mist);
+  color: var(--ink);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #ff6600;
-  color: #ffffff;
+  background: var(--ink);
+  color: var(--mist);
 }
 
 a {
@@ -42,26 +64,83 @@ a {
   scroll-margin-top: 6rem;
 }
 
+/* ---- Editorial primitives ---- */
+
+/* Small mono uppercase label: indexes, kickers, meta rows. */
+.meta {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Underline that draws in from the left on hover. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--medium) var(--ease);
+}
+.link-draw:hover,
+.group:hover .link-draw {
+  background-size: 100% 1px;
+}
+
+/* Headline lines rise out of a mask on load. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.line-mask > span {
+  display: block;
+  animation: rise var(--cinematic) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+.fade-up {
+  animation: fadeUp var(--cinematic) var(--ease-out) both;
+  animation-delay: var(--d, 500ms);
+}
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .line-mask > span,
+  .fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* ---- Long-form prose (writing + deployment bodies) ---- */
 .prose-body {
-  color: #333333;
+  color: #2a2a2a;
   font-size: 1.0625rem;
   line-height: 1.8;
 }
 .prose-body h2 {
-  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
-  font-weight: 600;
-  font-size: 1.6rem;
+  font-family: var(--font-instrument), ui-serif, Georgia, serif;
+  font-weight: 400;
+  font-size: 2.25rem;
   line-height: 1.25;
-  color: #222222;
+  color: #171717;
   margin-top: 2.75rem;
   margin-bottom: 1rem;
 }
 .prose-body h3 {
-  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
-  font-weight: 600;
-  font-size: 1.25rem;
-  color: #222222;
+  font-family: var(--font-instrument), ui-serif, Georgia, serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: #171717;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
@@ -77,33 +156,34 @@ a {
   margin-bottom: 0.4rem;
 }
 .prose-body a {
-  color: #cc5200;
+  color: #171717;
   text-decoration: underline;
+  text-decoration-color: #b9b9b5;
   text-underline-offset: 2px;
 }
 .prose-body a:hover {
-  color: #ff6600;
+  text-decoration-color: #171717;
 }
 .prose-body strong {
-  color: #222222;
+  color: #171717;
   font-weight: 600;
 }
 .prose-body blockquote {
-  border-left: 3px solid #ff6600;
+  border-left: 1px solid #171717;
   padding-left: 1rem;
   margin: 1.5rem 0;
   color: #555555;
 }
 .prose-body code {
-  background: #ffffff;
-  border: 1px solid rgba(34, 34, 34, 0.12);
+  background: #e5e5e2;
+  border: 1px solid #d8d8d5;
   padding: 0.1rem 0.35rem;
   border-radius: 3px;
   font-size: 0.9em;
 }
 .prose-body pre {
-  background: #222222;
-  color: #f6f6ef;
+  background: #202020;
+  color: #f2f2f0;
   padding: 1.25rem;
   border-radius: 6px;
   overflow-x: auto;
@@ -119,7 +199,7 @@ a {
 }
 .prose-body hr {
   border: 0;
-  border-top: 1px solid rgba(34, 34, 34, 0.12);
+  border-top: 1px solid #d8d8d5;
   margin: 2.5rem 0;
 }
 /* Horizontal scroll container for anything wider than the column:
@@ -143,12 +223,12 @@ a {
 }
 .prose-body th,
 .prose-body td {
-  border: 1px solid rgba(34, 34, 34, 0.12);
+  border: 1px solid #d8d8d5;
   padding: 0.5rem 0.75rem;
   text-align: left;
 }
 .prose-body th {
-  background: #ffffff;
+  background: #e5e5e2;
 }
 /* On narrow screens let columns keep a readable width and scroll the
    wrapper instead of squeezing every cell to one word per line. */

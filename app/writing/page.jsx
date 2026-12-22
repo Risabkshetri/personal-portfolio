@@ -56,7 +56,7 @@ export default function WritingPage() {
             className="mb-16 scroll-mt-24 border-t border-accent/40 pt-6"
           >
             <div className="border-b border-accent/25 pb-4">
-              <h2 className="font-serif text-[22px] font-semibold text-accent">
+              <h2 className="font-serif text-[28px] text-accent">
                 {stream.title}
               </h2>
               <p className="mt-1 text-[14px] text-secondary">{stream.blurb}</p>
@@ -70,8 +70,8 @@ export default function WritingPage() {
         );
       })}
 
-      <section className="border-t border-black-100/10 pt-8">
-        <h2 className="font-serif text-[18px] font-semibold text-black-100">
+      <section className="border-t border-line pt-8">
+        <h2 className="font-serif text-[22px] text-black-100">
           Also written elsewhere
         </h2>
         <p className="mt-2 text-[14px] leading-[1.7] text-secondary">

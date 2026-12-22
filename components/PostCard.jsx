@@ -12,10 +12,10 @@ export default function PostCard({ slug, frontmatter, readingTime }) {
   return (
     <Link
       href={`/writing/${slug}`}
-      className="group flex flex-col border-b border-black-100/10 py-6 transition-colors first:border-t hover:border-accent"
+      className="group flex flex-col border-b border-line py-6 transition-colors first:border-t hover:border-black-100"
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="font-serif text-[20px] font-semibold text-black-100 group-hover:text-accent">
+        <h3 className="font-serif text-[25px] text-black-100 group-hover:text-accent">
           {frontmatter.title}
           {frontmatter.draft && (
             <span className="ml-2 align-middle text-[11px] uppercase tracking-wider text-secondary">

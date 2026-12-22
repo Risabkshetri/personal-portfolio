@@ -1,27 +1,31 @@
 import "./globals.css";
-import { Poppins, Newsreader } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import { site } from "../lib/site";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import HeroBackground from "../components/HeroBackground";
 
-// Only the weights actually used in the UI are requested: body is 400,
-// `font-medium` is 500, `font-semibold` is 600. The serif is headings-only and
-// always semibold, so a single weight and no italic keeps the font payload
-// small (fonts were ~50% of the page weight before this was trimmed).
-const poppins = Poppins({
+// Geist for text, Instrument Serif (one weight, plus italic for emphasis) for
+// display headlines, Geist Mono for index numbers and meta labels.
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-poppins",
+  weight: ["400", "500"],
+  variable: "--font-geist",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["600"],
-  style: ["normal"],
-  variable: "--font-newsreader",
+  weight: ["400"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -57,17 +61,16 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#F6F6EF",
+  themeColor: "#f2f2f0",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${newsreader.variable}`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
       <body className="min-h-screen text-black-100">
-        <HeroBackground />
-        <div className="relative z-10 flex min-h-screen flex-col">
+        <div className="relative flex min-h-screen flex-col">
           <Navbar />
-          <main className="flex-1 pt-16">{children}</main>
+          <main className="flex-1 pt-[72px]">{children}</main>
           <Footer />
         </div>
         {/* TODO(rishab): create the Plausible site for rishabchhetri.in (or swap
